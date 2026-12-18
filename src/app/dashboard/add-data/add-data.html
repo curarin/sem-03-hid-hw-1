@@ -1,30 +1,52 @@
-<h2>Zum Kurs anmelden!</h2>
-<mat-form-field>
-  <mat-label>Name</mat-label>
-  <input matInput placeholder="Pablo diEscobar" [formField]="name" />
-  @for (error of name().errors(); track error) {
-    <mat-error>{{ error.message }}</mat-error>
-  })
-</mat-form-field>
-<mat-form-field>
-  <mat-label>Geburtsdatum</mat-label>
-  <input matInput [matDatepicker]="picker" [formField]="birthdate" />
-  @for (error of birthdate().errors(); track error) {
-    <mat-error>{{ error.message }}</mat-error>
-  })
-  <mat-hint>Monat/Tag/Jahr</mat-hint>
-  <mat-datepicker-toggle matIconSuffix [for]="picker" />
-  <mat-datepicker #picker />
-</mat-form-field>
-<mat-form-field>
-  <mat-label>Kurs auswählen...</mat-label>
-  <mat-select>
-    @for (course of store.courses(); track $index) {
-      <mat-option [value]="course">{{ course.name }}</mat-option>
+<form (submit)="onSubmit(); $event.preventDefault()">
+  <h2>Zum Kurs anmelden!</h2>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input
+      matInput
+      placeholder="Pablo diEscobar"
+      [formField]="signupForm.name"
+    />
+    @for (error of signupForm.name().errors(); track error) {
+      <mat-error>{{ error.message }}</mat-error>
     }
-  </mat-select>
-  @for (error of pickedCourse().errors(); track error) {
-    <mat-error>{{ error.message }}</mat-error>
-  })
-</mat-form-field>
-<mat-checkbox>Zum Newsletter anmelden</mat-checkbox>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Geburtsdatum</mat-label>
+    <input
+      matInput
+      [matDatepicker]="picker"
+      [formField]="signupForm.birthdate"
+    />
+    <mat-hint>Monat/Tag/Jahr</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker" />
+    <mat-datepicker #picker />
+    @for (error of signupForm.birthdate().errors(); track error) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Kurs auswählen...</mat-label>
+    <mat-select [formField]="signupForm.courseId">
+      @for (course of store.courses(); track course.id) {
+        <mat-option [value]="course.id">
+          {{ course.name }}
+        </mat-option>
+      }
+    </mat-select>
+    @for (error of signupForm.courseId().errors(); track error) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-checkbox [formField]="signupForm.newsletter">
+    Zum Newsletter anmelden
+  </mat-checkbox>
+
+  <button matFab type="submit">
+    Jetzt anmelden
+  </button>
+
+</form>
