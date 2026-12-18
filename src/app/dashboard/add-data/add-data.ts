@@ -38,6 +38,9 @@ export class AddData {
   protected birthdate = form(signal(''), (p) => {
     required(p, { message: 'Bitte gib deinen Geburtstag an an' });
   });
+  protected pickedCourse = form(signal(''), (p) => {
+    required(p, { message: 'Bitte wähle einen Kurs aus' });
+  });
 
   ngOnInit() {}
 
