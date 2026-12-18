@@ -1,32 +1,36 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Store } from '../../shared/store';
 import { Backend } from '../../shared/backend';
-
+import { MatSelectModule } from '@angular/material/select';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
+import { MatListOption, MatSelectionList } from '@angular/material/list';
+import { MatCheckbox } from '@angular/material/checkbox';
 @Component({
   selector: 'app-add-data',
-  imports: [ReactiveFormsModule],
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatDatepickerInput,
+    MatDatepickerToggle,
+    MatDatepicker,
+    MatSelectionList,
+    MatListOption,
+    MatCheckbox,
+  ],
   templateUrl: './add-data.html',
   styleUrl: './add-data.scss',
 })
 export class AddData {
-  private fb = inject(FormBuilder);
   public store = inject(Store);
   private backend = inject(Backend);
-  public signupForm: any;
 
-  ngOnInit() {
-    this.signupForm = this.fb.group({
-      name: ['', Validators.required],
-      birthdate: ['', Validators.required],
-      courseId: ['', Validators.required],
-    });
-  }
+  ngOnInit() {}
 
   onSubmit() {
-    if (this.signupForm.valid) {
-      console.log("Is valid");
-      this.backend.addRegistration(this.signupForm.value);
-    }
+    console.log('Is valid');
+    this.backend.addRegistration('yolo');
   }
 }
