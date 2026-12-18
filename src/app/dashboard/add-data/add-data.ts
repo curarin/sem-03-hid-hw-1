@@ -4,9 +4,13 @@ import { Backend } from '../../shared/backend';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
+import {
+  MatDatepicker,
+  MatDatepickerInput,
+  MatDatepickerToggle,
+} from '@angular/material/datepicker';
 import { MatCheckbox } from '@angular/material/checkbox';
-import { form, FormField, required } from '@angular/forms/signals';
+import { form, FormField, maxLength, minLength, required } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-add-data',
@@ -28,10 +32,12 @@ export class AddData {
   private backend = inject(Backend);
   protected name = form(signal(''), (p) => {
     required(p, { message: 'Bitte gib einen Namen an' });
+    minLength(p, 2, { message: 'Name muss mind. 2 Zeichen lang sein' });
+    maxLength(p, 15, { message: 'Name darf nicht länger als 15 Zeichen lang sein' });
   });
   protected birthdate = form(signal(''), (p) => {
     required(p, { message: 'Bitte gib deinen Geburtstag an an' });
-  })
+  });
 
   ngOnInit() {}
 
