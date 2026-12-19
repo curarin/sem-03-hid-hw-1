@@ -1,49 +1,69 @@
-<table>
-  <tr>
-    <th>Kurs</th>
-    <th>Veranstaltungsort</th>
-    <th>Adresse des Veranstaltungsortes</th>
-    <th>Öffentlich erreichbar?</th>
-    <th>Kursleiter</th>
-    <th>Alle Termine</th>
-  </tr>
+<div class="container-fluid">
+  <div class="row justify-content-md-center grid-row grid-header d-none d-md-flex">
+    <div class="col-md-1">Kurs</div>
+    <div class="col-md-2">Veranstaltungsort</div>
+    <div class="col-md-2">Adresse des Veranstaltungsortes</div>
+    <div class="col-md-1">Öffentlich erreichbar?</div>
+    <div class="col-md-2">Kursleiter</div>
+    <div class="col-md-2">Alle Termine</div>
+  </div>
   @for (course of store.courses(); track $index) {
-    <tr>
-      <td>{{ course.name }}</td>
-      <td>{{ course.eventLocation.name }}</td>
-      <td>{{ course.eventLocation.address }}</td>
-      <td>{{ course.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}</td>
-      <td>{{ course.instructor }}</td>
-      <td>
+    <div class="row justify-content-md-center align-items-md-center grid-row">
+      <div class="col-12 col-md-1">
+        <span class="d-md-none grid-label">Kurs: </span>{{ course.name }}
+      </div>
+      <div class="col-12 col-md-2">
+        <span class="d-md-none grid-label">Veranstaltungsort: </span>{{ course.eventLocation.name }}
+      </div>
+      <div class="col-12 col-md-2">
+        <span class="d-md-none grid-label">Adresse: </span>{{ course.eventLocation.address }}
+      </div>
+      <div class="col-12 col-md-1">
+        <span class="d-md-none grid-label">Öffentlich erreichbar: </span>{{
+          course.eventLocation.venueByPublicTansport == true ? `Ja` : `Nein`
+        }}
+      </div>
+      <div class="col-12 col-md-2">
+        <span class="d-md-none grid-label">Kursleiter: </span>{{ course.instructor }}
+      </div>
+      <div class="col-12 col-md-2">
+        <span class="d-md-none grid-label">Alle Termine:</span>
         <ul>
           @for (date of course.dates; track $index) {
             <li>
-              <span>{{ date.begin | date: "MMM dd, yyyy 'um' hh:mm a" }}</span> -
-              <span>{{ date.end | date: "MMM dd, yyyy 'um' hh:mm a" }}</span>
+              <span>{{ date.begin }}</span> -
+              <span>{{ date.end }}</span>
             </li>
           }
         </ul>
-      </td>
-    </tr>
+      </div>
+    </div>
   }
-</table>
+</div>
 
 <h1>Alle Anmeldungen</h1>
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Geburtsdatum</th>
-      <th>Kurs</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for(registration of store.registrations(); track $index) {
-    <tr>
-      <td>{{ registration.name }}</td>
-      <td>{{ registration.birthdate }}</td>
-      <td>{{ registration.course?.name }}</td>
-    </tr>
-    }
-  </tbody>
-</table>
+<div class="container-fluid">
+  <div class="row justify-content-md-center grid-row grid-header d-none d-md-flex">
+    <div class="col-md-3">Name</div>
+    <div class="col-md-2">Geburtsdatum</div>
+    <div class="col-md-3">Kurs</div>
+    <div class="col-md-2">Newsletter Anmeldung</div>
+  </div>
+  @for (registration of store.registrations(); track $index) {
+    <div class="row justify-content-md-center align-items-md-center grid-row">
+      <div class="col-12 col-md-3">
+        <span class="d-md-none grid-label">Name: </span>{{ registration.name }}
+      </div>
+      <div class="col-12 col-md-2">
+        <span class="d-md-none grid-label">Geburtsdatum: </span>{{ registration.birthdate }}
+      </div>
+      <div class="col-12 col-md-3">
+        <span class="d-md-none grid-label">Kurs: </span>{{ registration.course?.name }}
+      </div>
+      <div class="col-12 col-md-2">
+        <span
+          class="d-md-none grid-label">Newsletter Anmeldung: </span>{{ registration.newsletter == true ? `Ja` : `Nein` }}
+      </div>
+    </div>
+  }
+</div>
