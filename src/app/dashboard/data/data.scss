@@ -1,0 +1,15 @@
+.grid-label,
+.grid-header {
+  font-weight: 500;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1em;
+}
+
+@media (min-width: 768px) {
+  .grid-row {
+    height: 100px;
+  }
+}
